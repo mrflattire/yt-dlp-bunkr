@@ -18,16 +18,16 @@ and loads plugins from *all* of them, as a no1 priority before it's inbuilt extr
 Grab this repo's `yt_dlp_plugins/` folder and drop it into one of these you create on your machine:
 
 **User plugins**
-- `${XDG_CONFIG_HOME}/yt-dlp/plugins/yt-dlp-bunkr/yt_dlp_plugins/` (recommended on Linux/macOS)
-- `${XDG_CONFIG_HOME}/yt-dlp-plugins/yt-dlp-bunkr/yt_dlp_plugins/`
-- `${APPDATA}/yt-dlp/plugins/yt-dlp-bunkr/yt_dlp_plugins/` (recommended on Windows)
-- `${APPDATA}/yt-dlp-plugins/yt-dlp-bunkr/yt_dlp_plugins/`
-- `~/.yt-dlp/plugins/yt-dlp-bunkr/yt_dlp_plugins/`
-- `~/yt-dlp-plugins/yt-dlp-bunkr/yt_dlp_plugins/`
+- `${XDG_CONFIG_HOME}/yt-dlp/plugins/yt-dlp-bunkr/` (recommended on Linux/macOS)
+- `${XDG_CONFIG_HOME}/yt-dlp-plugins/yt-dlp-bunkr/`
+- `${APPDATA}/yt-dlp/plugins/yt-dlp-bunkr/` (recommended on Windows)
+- `${APPDATA}/yt-dlp-plugins/yt-dlp-bunkr/`
+- `~/.yt-dlp/plugins/yt-dlp-bunkr/`
+- `~/yt-dlp-plugins/yt-dlp-bunkr/`
 
 **System plugins**
-- `/etc/yt-dlp/plugins/yt-dlp-bunkr/yt_dlp_plugins/`
-- `/etc/yt-dlp-plugins/yt-dlp-bunkr/yt_dlp_plugins/`
+- `/etc/yt-dlp/plugins/yt-dlp-bunkr/`
+- `/etc/yt-dlp-plugins/yt-dlp-bunkr/`
 
 Then separately make sure `curl_cffi` is installed in that environment:
 ```bash
@@ -50,7 +50,7 @@ pip install /path/to/yt-dlp-bunkr
 
 `curl_cffi` is declared in `pyproject.toml`, so this pulls it in automatically. Any
 path on `PYTHONPATH` is also searched for a `yt_dlp_plugins` folder, so a plain
-`pip install -e .` from this repo works too. Note that this doesn't apply to PyInstaller
+`pip install -e .` from this repo works too. On all pip installs, yt-dlp will be able to find it in `PYTHONPATH`, so no further tinkering is needed. Note that this doesn't apply to PyInstaller
 builds.
 
 ### `.zip` / `.whl` archives
