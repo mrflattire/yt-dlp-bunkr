@@ -8,10 +8,11 @@ A yt-dlp plugin adding native support for bunkr.* file (`/f/`, `/v/`, `/i/`) and
 
 `curl_cffi` is a hard dependency of this plugin (not the usual yt-dlp's optional
 `--impersonate` extra. Refer to "Why this exists" below), so however you install it,
-make sure `curl_cffi` is present in the same environment yt-dlp runs from.
+make sure `curl_cffi` is present in the same environment yt-dlp runs from. 
+`curl_cffi` isn't bundled in every yt-dlp distribution channel (e.g. Homebrew, most Linux distro packages, yt-dlp_linux_aarch64, and a bare `pip install yt-dlp` without the [curl-cffi] extra all lack it. Only the official Windows/macOS standalone binaries and a pip install with that extra reliably bundle it).
 
 yt-dlp looks for a `yt_dlp_plugins` namespace folder in several standard locations
-and loads plugins from *all* of them, as a no1 priority before it's inbuilt extractors. Pick whichever fits your setup:
+and loads plugins from *all* of them, as a number 1 priority before it's inbuilt extractors. Pick whichever fits your setup:
 
 ### 1. Configuration directories (recommended for most installs)
 
