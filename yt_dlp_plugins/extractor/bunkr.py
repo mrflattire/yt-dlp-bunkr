@@ -3,9 +3,27 @@ import re
 import time
 import urllib.parse
 
-from curl_cffi import requests as curl_requests
+try:
+    from curl_cffi import requests as curl_requests
+    _CURL_CFFI_IMPORT_ERROR = None
+except ImportError as e:
+    curl_requests = None
+    _CURL_CFFI_IMPORT_ERROR = e
+
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError, determine_ext, int_or_none
+
+
+def _require_curl_cffi():
+    if curl_requests is None:
+        raise ExtractorError(
+            "This plugin requires curl_cffi, which isn't bundled in your yt-dlp "
+            "install/build (e.g. Homebrew, most Linux distro packages, and "
+            "yt-dlp_linux_aarch64 don't include it. only the official Windows/"
+            "macOS standalone binaries and `pip install \"yt-dlp[curl-cffi]\"` do). "
+            f"Install it yourself: pip install curl_cffi (original error: {_CURL_CFFI_IMPORT_ERROR})",
+            expected=True,
+        )
 
 _BASE_HEADERS = {
     'User-Agent': (
@@ -31,6 +49,7 @@ _SHARED_SESSION = None
 def _get_session():
     """Returns a persistent curl_cffi Session to keep TCP/TLS sockets open."""
     global _SHARED_SESSION
+    _require_curl_cffi()
     if _SHARED_SESSION is None:
         _SHARED_SESSION = curl_requests.Session(impersonate='chrome124')
     return _SHARED_SESSION
@@ -62,6 +81,9 @@ def _fetch_page_html(url):
             res = session.get(url, headers=_BASE_HEADERS, timeout=30)
             res.raise_for_status()
             return res.text
+        except ExtractorError:
+            # e.g. missing curl_cffi - permanent, not worth retrying.
+            raise
         except Exception as e:
             last_exception = e
             _reset_session()
